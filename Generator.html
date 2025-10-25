@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrupted Script Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            border: 1px solid #2a0a0a;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8b0000, #ff0000, #8b0000);
+        }
+
+        .header {
+            background: linear-gradient(90deg, #1a0a0a, #2a0a0a);
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #3a0a0a;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #fff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .form-container {
+            padding: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #8b0000;
+            box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.3);
+        }
+
+        .input-group input::placeholder {
+            color: #666;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #8b0000, #a00);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(90deg, #a00, #8b0000);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-page {
+            text-align: center;
+            padding: 40px 25px;
+            display: none;
+        }
+
+        .success-icon {
+            font-size: 70px;
+            color: #8b0000;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .success-page h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .success-page p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #333;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #444;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #8b0000;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #2a2a2a;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Corrupted Scripts Generator</h1>
+            <p>Fill out the form below to request your script</p>
+        </div>
+
+        <div class="form-container" id="formPage">
+            <div class="input-group">
+                <label for="discordUsername"><i class="fab fa-discord"></i> Discord Username</label>
+                <input type="text" id="discordUsername" placeholder="e.g., username#1234">
+            </div>
+            
+            <div class="input-group">
+                <label for="robloxUsername"><i class="fas fa-gamepad"></i> Roblox Username</label>
+                <input type="text" id="robloxUsername" placeholder="e.g., RobloxPlayer">
+            </div>
+            
+            <div class="input-group">
+                <label for="webhook"><i class="fas fa-link"></i> Webhook URL</label>
+                <input type="text" id="webhook" placeholder="https://discord.com/api/webhooks/...">
+            </div>
+            
+            <button class="submit-btn" onclick="confirmForm()">
+                <i class="fas fa-check-circle"></i> Confirm
+            </button>
+            
+            <div class="error-message" id="errorMessage">
+                Please fill in all fields before submitting.
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting your information...</p>
+        </div>
+
+        <div class="success-page" id="donePage">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Request Submitted!</h2>
+            <p>Your information has been sent successfully. DM or ping <strong>@Corrupted (OWNER)</strong> for your script!</p>
+            <button class="back-btn" onclick="goBack()">Be patient, wait for your script!</button>
+        </div>
+
+        <div class="footer">
+            <p>Corrupted Scripts Generator &copy; 2025 | Stealer Generator</p>
+        </div>
+    </div>
+
+    <script>
+        const WEBHOOK_URL = "https://discord.com/api/webhooks/1431705517616791593/jXR5gfldhPpKD2E6-KCYaxdRaVyCMG-6HawqKBwtoopI46jOlREHd1Ptwnw-ISGRqVsD";
+        
+        function confirmForm() {
+            // Get input values
+            const discord = document.getElementById('discordUsername').value.trim();
+            const roblox = document.getElementById('robloxUsername').value.trim();
+            const webhook = document.getElementById('webhook').value.trim();
+            
+            // Hide any previous error message
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Validate inputs
+            if (!discord || !roblox || !webhook) {
+                document.getElementById('errorMessage').style.display = 'block';
+                return;
+            }
+            
+            // Show loading animation
+            document.getElementById('formPage').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            
+            // Create embed payload for Discord webhook
+            const payload = {
+                username: "Corrupted Script Generator",
+                avatar_url: "https://cdn.discordapp.com/attachments/1063275350663700531/1063275350927937546/corrupted_logo.png",
+                embeds: [
+                    {
+                        title: "New Script Request",
+                        color: 9109504, // Dark red color
+                        fields: [
+                            {
+                                name: "Discord Username",
+                                value: discord || "Not provided",
+                                inline: true
+                            },
+                            {
+                                name: "Roblox Username",
+                                value: roblox || "Not provided",
+                                inline: true
+                            },
+                            {
+                                name: "Submitted Webhook",
+                                value: webhook || "Not provided"
+                            }
+                        ],
+                        footer: {
+                            text: "Corrupted Script Generator • " + new Date().toLocaleDateString()
+                        },
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+            
+            // Send to Discord webhook
+            fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Show success page after a short delay
+                    setTimeout(() => {
+                        document.getElementById('loading').style.display = 'none';
+                        document.getElementById('donePage').style.display = 'block';
+                    }, 1500);
+                } else {
+                    throw new Error('Webhook error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('formPage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Error: Failed to send data. Please check your webhook URL.';
+                document.getElementById('errorMessage').style.display = 'block';
+            });
+        }
+        
+        function goBack() {
+            document.getElementById('donePage').style.display = 'none';
+            document.getElementById('formPage').style.display = 'block';
+            
+            // Clear form fields
+            document.getElementById('discordUsername').value = '';
+            document.getElementById('robloxUsername').value = '';
+            document.getElementById('webhook').value = '';
+        }
+    </script>
+</body>
+</html>
